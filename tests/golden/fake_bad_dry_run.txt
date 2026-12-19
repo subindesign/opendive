@@ -1,0 +1,11 @@
+dry-run · provider fake:bad · task: check
+
+turn 1
+  click 5
+    ✗ needs_coords — click needs X Y
+
+turn 2
+  done "Recovered after the rejected lines"
+    → done "Recovered after the rejected lines"
+
+stop: done · turns: 2 · commands: 1 · rejected: 1

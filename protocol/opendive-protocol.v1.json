@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:opendive:protocol:v1",
+  "title": "OpenDive client-brain protocol v1",
+  "description": "One WebSocket per session. Text frames carry one JSON envelope {\"v\": 1, \"type\": ..., \"data\": {...}}. Binary frames carry media behind a 13-byte header (>BdI: kind u8, ts f64, seq u32).",
+  "x-version": 1,
+  "x-endpoint": {
+    "path": "/v1/session",
+    "default_url": "ws://127.0.0.1:8765/v1/session",
+    "listen": "loopback by default; optional ?token=; wss:// with --tls-cert/--tls-key"
+  },
+  "x-media": {
+    "header_struct": ">BdI",
+    "header_bytes": 13,
+    "meta_event": "media.frame.meta",
+    "kinds": {
+      "1": {
+        "name": "screen_frame",
+        "direction": "client-to-brain",
+        "payload": "JPEG"
+      }
+    }
+  },
+  "x-modes": [
+    "dry-run",
+    "guide",
+    "background",
+    "drive"
+  ],
+  "x-default-mode": "dry-run",
+  "x-executors": [
+    "brain",
+    "client"
+  ],
+  "x-default-executor": "brain",
+  "x-capabilities": [
+    "ax.query",
+    "ax.elements",
+    "media.frame",
+    "live",
+    "voice.out",
+    "draw",
+    "routines",
+    "confirm"
+  ],
+  "x-client-errors": [
+    "stale_target",
+    "unknown_element",
+    "bad_command",
+    "draw_secure_field",
+    "draw_paused"
+  ],
+  "x-observed-via": [
+    "ax-press",
+    "ax-focus",
+    "ax-insert",
+    "ax-value",
+    "pid-events",
+    "hid-events",
+    "dry-run",
+    "noop",
+    "overlay"
+  ],
+  "client_to_brain": [
+    "session.create",
+    "session.list",
+    "media.frame.meta",
+    "memory.set",
+    "routines.set",
+    "input.text.append",
+    "confirm.reply",
+    "client.state",
+    "ping",
+    "command.result",
+    "stop.request",
+    "history.list",
+    "ax.elements",
+    "ax.result"
+  ],
+  "brain_to_client": [
+    "session.created",
+    "run.started",
+    "turn",
+    "frame",
+    "computer.commands",
+    "rejected",
+    "confirm.request",
+    "outcome",
+    "run.finished",
+    "error",
+    "pong",
+    "computer.execute",
+    "sessions",
+    "history",
+    "ax.query"
+  ],
+  "x-event-data": {
+    "description": "The data object of each event: every required key is always present, optional keys may be omitted. Pinned to crates/opendive-protocol by its schema test and to the vectors in protocol/vectors/.",
+    "client_to_brain": {
+      "session.create": {
+        "required": [],
+        "optional": [
+          "app",
+          "version",
+          "mode",
+          "provider",
+          "consent",
+          "privacy_box",
+          "privacy_app",
+          "executor",
+          "resume",
+          "consent_recipients",
+          "capabilities"
+        ],
+        "description": "consent_recipients is the list of company names the user accepted in the client's consent gate (e.g. [\"OpenAI\"]); [] means accepted nothing outside this Mac, and an omitted field means none was sent. capabilities is the list of capability names from x-capabilities the client can answer (e.g. [\"ax.query\", \"ax.elements\"]); [] advertises none, and an omitted field means none was advertised so the brain asks ax.query with a short timeout."
+      },
+      "session.list": {
+        "required": [],
+        "optional": []
+      },
+      "media.frame.meta": {
+        "required": [
+          "width",
+          "height"
+        ],
+        "optional": [
+          "ts"
+        ]
+      },
+      "memory.set": {
+        "required": [
+          "text"
+        ],
+        "optional": []
+      },
+      "routines.set": {
+        "required": [
+          "routines"
+        ],
+        "optional": []
+      },
+      "input.text.append": {
+        "required": [
+          "text"
+        ],
+        "optional": []
+      },
+      "confirm.reply": {
+        "required": [
+          "id",
+          "answer"
+        ],
+        "optional": []
+      },
+      "client.state": {
+        "required": [
+          "mode"
+        ],
+        "optional": []
+      },
+      "ping": {
+        "required": [],
+        "optional": []
+      },
+      "command.result": {
+        "required": [
+          "id",
+          "ran",
+          "note"
+        ],
+        "optional": []
+      },
+      "stop.request": {
+        "required": [],
+        "optional": []
+      },
+      "history.list": {
+        "required": [],
+        "optional": [
+          "limit"
+        ]
+      },
+      "ax.elements": {
+        "required": [
+          "table",
+          "frame_seq",
+          "frame"
+        ],
+        "optional": [
+          "elements",
+          "truncated",
+          "unchanged"
+        ],
+        "description": "The client's accessibility element table for its target app. table is the client id element commands carry back; frame_seq is the frame (0..4294967295) the rects were read for; frame is the Size [w, h] the rects are in pixels of; elements holds at most 150 AXElement objects (required role and x, y, w, h; optional n >= 1, title, label, placeholder, id, value, enabled, help, ancestor, dialog and layer = menu|popover|sheet|dialog; secure fields are never listed). truncated: the client capped the list. unchanged: true says the table named still holds for this newer frame (elements may be omitted)."
+      },
+      "ax.result": {
+        "required": [
+          "query_id",
+          "elements"
+        ],
+        "optional": [
+          "app",
+          "windows",
+          "frame"
+        ],
+        "description": "The client's answer to ax.query: query_id echoes the request; elements is the AXElement list (role and x, y, w, h required; n, title, label, placeholder, id, value, enabled, help, ancestor, dialog and layer = menu|popover|sheet|dialog optional); app is the app name or null; windows are Rect [x, y, w, h] arrays; frame is the Size [w, h]."
+      }
+    },
+    "brain_to_client": {
+      "session.created": {
+        "required": [
+          "session",
+          "protocol",
+          "mode"
+        ],
+        "optional": [
+          "resumed"
+        ]
+      },
+      "run.started": {
+        "required": [
+          "task",
+          "provider",
+          "live"
+        ],
+        "optional": []
+      },
+      "turn": {
+        "required": [
+          "turn"
+        ],
+        "optional": []
+      },
+      "frame": {
+        "required": [
+          "turn",
+          "width",
+          "height",
+          "source"
+        ],
+        "optional": []
+      },
+      "computer.commands": {
+        "required": [
+          "turn",
+          "verb",
+          "line",
+          "events"
+        ],
+        "optional": []
+      },
+      "rejected": {
+        "required": [
+          "turn",
+          "line",
+          "code",
+          "message"
+        ],
+        "optional": []
+      },
+      "confirm.request": {
+        "required": [
+          "id",
+          "turn",
+          "line",
+          "code",
+          "reason"
+        ],
+        "optional": [
+          "timeout_s"
+        ]
+      },
+      "outcome": {
+        "required": [
+          "turn",
+          "line",
+          "verdict",
+          "ran",
+          "note"
+        ],
+        "optional": []
+      },
+      "run.finished": {
+        "required": [
+          "stop",
+          "turns",
+          "commands",
+          "rejected"
+        ],
+        "optional": []
+      },
+      "error": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "optional": []
+      },
+      "pong": {
+        "required": [],
+        "optional": []
+      },
+      "computer.execute": {
+        "required": [
+          "id",
+          "line",
+          "events"
+        ],
+        "optional": []
+      },
+      "sessions": {
+        "required": [
+          "sessions"
+        ],
+        "optional": []
+      },
+      "history": {
+        "required": [
+          "runs"
+        ],
+        "optional": []
+      },
+      "ax.query": {
+        "required": [
+          "query_id"
+        ],
+        "optional": [
+          "app"
+        ],
+        "description": "Ask the client for its current accessibility element table: query_id is echoed in ax.result; app names the app to read or is null/absent for the session's target or the frontmost app. The server writes app: null when unset. The client answers with ax.result."
+      }
+    }
+  },
+  "x-vectors": {
+    "dry_run": "protocol/vectors/dry-run.jsonl",
+    "media_header": "protocol/vectors/media-header.json",
+    "history": "protocol/vectors/history.jsonl",
+    "ax": "protocol/vectors/ax.jsonl"
+  }
+}

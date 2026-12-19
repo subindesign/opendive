@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>OpenDive</string>
+  <key>CFBundleDisplayName</key><string>OpenDive</string>
+  <key>CFBundleIdentifier</key><string>ai.opendive.app</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleExecutable</key><string>OpenDive</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSScreenCaptureUsageDescription</key><string>OpenDive looks at your screen to see what you ask about and to check its own work.</string>
+  <key>NSAppleEventsUsageDescription</key><string>OpenDive opens apps for you when you ask.</string>
+  <key>NSMicrophoneUsageDescription</key><string>OpenDive listens while you hold the talk key.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>When your speech setting cannot transcribe a push to talk, OpenDive uses Apple's speech recognition on this Mac. Nothing is sent for it.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key><true/>
+  </dict>
+</dict>
+</plist>

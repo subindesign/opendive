@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Windows MSI: installs Program Files\OpenDive\opendive-windows.exe.
+     Built in .github/workflows/release.yml:
+       wix build clients/windows/installer/opendive.wxs ^
+           -d Version=0.1.0 -d ExePath=target/release/opendive-windows.exe ^
+           -o dist/OpenDive-0.1.0-x64.msi
+     Needs WiX 5: dotnet tool install -g wix, version 5.0.2. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="OpenDive" Manufacturer="OpenDive" Version="$(var.Version)"
+           Platform="x64" UpgradeCode="04416172-A5F8-49B9-9AC3-C9801575B362"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of OpenDive is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="OpenDive">
+        <Component Id="OpenDiveExe">
+          <File Id="OpenDiveExe" Source="$(var.ExePath)" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+  </Package>
+</Wix>

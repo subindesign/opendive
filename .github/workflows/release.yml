@@ -1,0 +1,189 @@
+# Release: on a `v*` tag, build all three clients and attach the packages (with
+# their .sha256 files) to a GitHub Release:
+#   dist/OpenDive-<version>.dmg               macOS (Developer ID + notarised
+#                                             when the Apple secrets exist —
+#                                             see docs/DISTRIBUTION.md)
+#   dist/OpenDive-<version>-x64.msi           Windows client (WiX 5)
+#   dist/OpenDive-<version>-x86_64.AppImage   Linux client (AppImage)
+# `scripts/install.sh` and `opendive update` read the macOS DMG assets.
+# workflow_dispatch runs the three builds without publishing.
+#
+# The only ref-derived value in a `run:` is TAG (via env), and a tag name is
+# repository-owner controlled; everything else comes from files in the repo.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUST_TOOLCHAIN: "1.100.1"
+
+jobs:
+  macos:
+    name: macos dmg
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Import the Developer ID certificate (when configured)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MACOS_CERT_P12:-}" ]; then
+            echo "no Developer ID certificate secret configured; skipping the import"
+            exit 0
+          fi
+          echo "$MACOS_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          KEYCHAIN="$RUNNER_TEMP/opendive.keychain-db"
+          security create-keychain -p "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" \
+            -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
+          security list-keychains -d user -s "$KEYCHAIN" \
+            $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple:,codesign: \
+            -s -k "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          rm -f "$RUNNER_TEMP/cert.p12"
+      - name: Build the app and the DMG
+        run: |
+          set -euo pipefail
+          bash scripts/build_app.sh
+          bash scripts/build_dmg.sh
+          ls -l dist
+      - name: Notarise, staple and re-hash (when configured)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APPLE_ID:-}" ] || [ -z "${APPLE_TEAM_ID:-}" ] || [ -z "${APPLE_APP_PASSWORD:-}" ]; then
+            echo "no notarisation credentials configured; skipping"
+            exit 0
+          fi
+          bash scripts/notarize.sh
+      - name: Upload the DMG artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: macos-dmg
+          path: |
+            dist/OpenDive-*.dmg
+            dist/OpenDive-*.dmg.sha256
+          if-no-files-found: error
+
+  windows:
+    name: windows msi
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust (pinned)
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Build the Windows client
+        shell: bash
+        run: cargo build -p opendive-windows --release --locked
+      - name: Build the MSI (WiX 5)
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet tool install --global wix --version 5.0.2
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          VERSION="$(sed -n 's/.*CFBundleShortVersionString<\/key><string>\(.*\)<\/string>.*/\1/p' app/Info.plist | head -1)"
+          mkdir -p dist
+          wix build clients/windows/installer/opendive.wxs \
+            -d Version="$VERSION" \
+            -d ExePath="$PWD/target/release/opendive-windows.exe" \
+            -o "dist/OpenDive-$VERSION-x64.msi"
+          (cd dist && sha256sum "OpenDive-$VERSION-x64.msi" > "OpenDive-$VERSION-x64.msi.sha256")
+          ls -l dist
+      - name: Upload the MSI artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: windows-msi
+          path: |
+            dist/OpenDive-*-x64.msi
+            dist/OpenDive-*-x64.msi.sha256
+          if-no-files-found: error
+
+  linux:
+    name: linux appimage
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust (pinned)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+          rustup default "$RUST_TOOLCHAIN"
+      - name: System packages (PipeWire + ALSA headers, OpenSSL headers for TLS, clang)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libpipewire-0.3-dev libasound2-dev libssl-dev clang
+      - name: Build the Linux client
+        run: cargo build -p opendive-linux --release --locked
+      - name: Build the AppImage
+        run: bash scripts/build_appimage.sh target/release/opendive-linux
+      - name: Upload the AppImage artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: linux-appimage
+          path: |
+            dist/OpenDive-*-x86_64.AppImage
+            dist/OpenDive-*-x86_64.AppImage.sha256
+          if-no-files-found: error
+
+  publish:
+    name: publish release
+    needs: [macos, windows, linux]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create the release (idempotent)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "OpenDive $TAG" --generate-notes
+      - name: Upload the packages and their checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release upload "$TAG" \
+            dist/OpenDive-*.dmg dist/OpenDive-*.dmg.sha256 \
+            dist/OpenDive-*-x64.msi dist/OpenDive-*-x64.msi.sha256 \
+            dist/OpenDive-*-x86_64.AppImage dist/OpenDive-*-x86_64.AppImage.sha256 \
+            --clobber

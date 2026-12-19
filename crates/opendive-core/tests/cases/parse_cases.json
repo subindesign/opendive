@@ -1,0 +1,2227 @@
+{
+  "defaults": {
+    "width": 1000,
+    "height": 1000,
+    "space": "pixels"
+  },
+  "cases": [
+    {
+      "line": "move 10 20",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 10,
+        "y": 20
+      },
+      "canonical": "move 10 20"
+    },
+    {
+      "line": "move 10,20",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 10,
+        "y": 20
+      },
+      "canonical": "move 10 20"
+    },
+    {
+      "line": "click 10 20",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "click 10 20 right",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "right",
+        "count": 1
+      },
+      "canonical": "click 10 20 right"
+    },
+    {
+      "line": "click 10 20 middle x2",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "middle",
+        "count": 2
+      },
+      "canonical": "click 10 20 middle x2"
+    },
+    {
+      "line": "click 10 20 x3",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 3
+      },
+      "canonical": "click 10 20 x3"
+    },
+    {
+      "line": "click 10 20 left x1",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "click 10 20 x2 right",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "right",
+        "count": 2
+      },
+      "canonical": "click 10 20 right x2"
+    },
+    {
+      "line": "click 10 20 LEFT",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "double 10 20",
+      "outcome": "command",
+      "verb": "double",
+      "args": {
+        "x": 10,
+        "y": 20
+      },
+      "canonical": "double 10 20"
+    },
+    {
+      "line": "double 0 0",
+      "outcome": "command",
+      "verb": "double",
+      "args": {
+        "x": 0,
+        "y": 0
+      },
+      "canonical": "double 0 0"
+    },
+    {
+      "line": "drag 10 20 30 40",
+      "outcome": "command",
+      "verb": "drag",
+      "args": {
+        "x1": 10,
+        "y1": 20,
+        "x2": 30,
+        "y2": 40
+      },
+      "canonical": "drag 10 20 30 40"
+    },
+    {
+      "line": "drag 0 0 999 999",
+      "outcome": "command",
+      "verb": "drag",
+      "args": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 999,
+        "y2": 999
+      },
+      "canonical": "drag 0 0 999 999"
+    },
+    {
+      "line": "scroll 10 20 0 5",
+      "outcome": "command",
+      "verb": "scroll",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "dx": 0,
+        "dy": 5
+      },
+      "canonical": "scroll 10 20 0 5"
+    },
+    {
+      "line": "scroll 10 20 0 -5",
+      "outcome": "command",
+      "verb": "scroll",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "dx": 0,
+        "dy": -5
+      },
+      "canonical": "scroll 10 20 0 -5"
+    },
+    {
+      "line": "scroll 10, 20, 3, -4",
+      "outcome": "command",
+      "verb": "scroll",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "dx": 3,
+        "dy": -4
+      },
+      "canonical": "scroll 10 20 3 -4"
+    },
+    {
+      "line": "scroll 999 999 100 -100",
+      "outcome": "command",
+      "verb": "scroll",
+      "args": {
+        "x": 999,
+        "y": 999,
+        "dx": 100,
+        "dy": -100
+      },
+      "canonical": "scroll 999 999 100 -100"
+    },
+    {
+      "line": "type \"hello\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "hello"
+      },
+      "canonical": "type \"hello\""
+    },
+    {
+      "line": "type 'hello'",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "hello"
+      },
+      "canonical": "type \"hello\""
+    },
+    {
+      "line": "type hello there",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "hello there"
+      },
+      "canonical": "type \"hello there\""
+    },
+    {
+      "line": "type \"line1\\nline2\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "line1\nline2"
+      },
+      "canonical": "type \"line1\\nline2\""
+    },
+    {
+      "line": "type \"say \\\"hi\\\"\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "say \"hi\""
+      },
+      "canonical": "type \"say \\\"hi\\\"\""
+    },
+    {
+      "line": "type: \"colon\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "colon"
+      },
+      "canonical": "type \"colon\""
+    },
+    {
+      "line": "type “hello”",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "text": "hello"
+      },
+      "canonical": "type \"hello\""
+    },
+    {
+      "line": "press cmd+t",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "cmd",
+          "t"
+        ]
+      },
+      "canonical": "press cmd+t"
+    },
+    {
+      "line": "press cmd+shift+t",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "cmd",
+          "shift",
+          "t"
+        ]
+      },
+      "canonical": "press cmd+shift+t"
+    },
+    {
+      "line": "press return",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "return"
+        ]
+      },
+      "canonical": "press return"
+    },
+    {
+      "line": "press esc",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "escape"
+        ]
+      },
+      "canonical": "press escape"
+    },
+    {
+      "line": "press space",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "space"
+        ]
+      },
+      "canonical": "press space"
+    },
+    {
+      "line": "press cmd++",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "cmd",
+          "+"
+        ]
+      },
+      "canonical": "press cmd++"
+    },
+    {
+      "line": "hotkey cmd+c",
+      "outcome": "command",
+      "verb": "press",
+      "args": {
+        "keys": [
+          "cmd",
+          "c"
+        ]
+      },
+      "canonical": "press cmd+c"
+    },
+    {
+      "line": "hold cmd",
+      "outcome": "command",
+      "verb": "hold",
+      "args": {
+        "key": "cmd"
+      },
+      "canonical": "hold cmd"
+    },
+    {
+      "line": "hold option",
+      "outcome": "command",
+      "verb": "hold",
+      "args": {
+        "key": "option"
+      },
+      "canonical": "hold option"
+    },
+    {
+      "line": "hold shift",
+      "outcome": "command",
+      "verb": "hold",
+      "args": {
+        "key": "shift"
+      },
+      "canonical": "hold shift"
+    },
+    {
+      "line": "hold mouse",
+      "outcome": "command",
+      "verb": "hold",
+      "args": {
+        "key": "mouse",
+        "button": "left"
+      },
+      "canonical": "hold mouse left"
+    },
+    {
+      "line": "hold mouse right",
+      "outcome": "command",
+      "verb": "hold",
+      "args": {
+        "key": "mouse",
+        "button": "right"
+      },
+      "canonical": "hold mouse right"
+    },
+    {
+      "line": "release cmd",
+      "outcome": "command",
+      "verb": "release",
+      "args": {
+        "key": "cmd"
+      },
+      "canonical": "release cmd"
+    },
+    {
+      "line": "release mouse left",
+      "outcome": "command",
+      "verb": "release",
+      "args": {
+        "key": "mouse",
+        "button": "left"
+      },
+      "canonical": "release mouse left"
+    },
+    {
+      "line": "release all",
+      "outcome": "command",
+      "verb": "release",
+      "args": {
+        "key": "all"
+      },
+      "canonical": "release all"
+    },
+    {
+      "line": "wait 500",
+      "outcome": "command",
+      "verb": "wait",
+      "args": {
+        "ms": 500
+      },
+      "canonical": "wait 500"
+    },
+    {
+      "line": "wait 0",
+      "outcome": "command",
+      "verb": "wait",
+      "args": {
+        "ms": 0
+      },
+      "canonical": "wait 0"
+    },
+    {
+      "line": "wait 10000",
+      "outcome": "command",
+      "verb": "wait",
+      "args": {
+        "ms": 10000
+      },
+      "canonical": "wait 10000"
+    },
+    {
+      "line": "wait 250",
+      "outcome": "command",
+      "verb": "wait",
+      "args": {
+        "ms": 250
+      },
+      "canonical": "wait 250"
+    },
+    {
+      "line": "open \"Safari\"",
+      "outcome": "command",
+      "verb": "open",
+      "args": {
+        "text": "Safari"
+      },
+      "canonical": "open \"Safari\""
+    },
+    {
+      "line": "open Safari",
+      "outcome": "command",
+      "verb": "open",
+      "args": {
+        "text": "Safari"
+      },
+      "canonical": "open \"Safari\""
+    },
+    {
+      "line": "open Downloads",
+      "outcome": "command",
+      "verb": "open",
+      "args": {
+        "text": "Downloads"
+      },
+      "canonical": "open \"Downloads\""
+    },
+    {
+      "line": "say \"Done, all set\"",
+      "outcome": "command",
+      "verb": "say",
+      "args": {
+        "text": "Done, all set"
+      },
+      "canonical": "say \"Done, all set\""
+    },
+    {
+      "line": "say \"hi\"",
+      "outcome": "command",
+      "verb": "say",
+      "args": {
+        "text": "hi"
+      },
+      "canonical": "say \"hi\""
+    },
+    {
+      "line": "done",
+      "outcome": "command",
+      "verb": "done",
+      "args": {
+        "text": ""
+      },
+      "canonical": "done"
+    },
+    {
+      "line": "done \"I have booked the table\"",
+      "outcome": "command",
+      "verb": "done",
+      "args": {
+        "text": "I have booked the table"
+      },
+      "canonical": "done \"I have booked the table\""
+    },
+    {
+      "line": "done \"x\"",
+      "outcome": "command",
+      "verb": "done",
+      "args": {
+        "text": "x"
+      },
+      "canonical": "done \"x\""
+    },
+    {
+      "line": "- click 10 20",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "1. move 5 6",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 5,
+        "y": 6
+      },
+      "canonical": "move 5 6"
+    },
+    {
+      "line": "`click 10 20`",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "click(10, 20)",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "click(10, 20);",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "CLICK 10 20",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20"
+    },
+    {
+      "line": "  move 10 20  ",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 10,
+        "y": 20
+      },
+      "canonical": "move 10 20"
+    },
+    {
+      "line": "click 10.4 20.6",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 21,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 21"
+    },
+    {
+      "line": "move 0 0",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 0,
+        "y": 0
+      },
+      "canonical": "move 0 0"
+    },
+    {
+      "line": "move 999 999",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 999,
+        "y": 999
+      },
+      "canonical": "move 999 999"
+    },
+    {
+      "line": "move 42 42",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 42,
+        "y": 42
+      },
+      "canonical": "move 42 42"
+    },
+    {
+      "line": "click 500 500",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 1000,
+        "y": 500,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 1000 500",
+      "space": "norm1000",
+      "width": 2000,
+      "height": 1000
+    },
+    {
+      "line": "move 0 1000",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 0,
+        "y": 999
+      },
+      "canonical": "move 0 999",
+      "space": "norm1000",
+      "width": 2000,
+      "height": 1000
+    },
+    {
+      "line": "scroll 500 500 0 3",
+      "outcome": "command",
+      "verb": "scroll",
+      "args": {
+        "x": 1000,
+        "y": 500,
+        "dx": 0,
+        "dy": 3
+      },
+      "canonical": "scroll 1000 500 0 3",
+      "space": "norm1000",
+      "width": 2000,
+      "height": 1000
+    },
+    {
+      "line": "click 1001 500",
+      "outcome": "rejected",
+      "code": "out_of_bounds",
+      "space": "norm1000",
+      "width": 2000,
+      "height": 1000
+    },
+    {
+      "line": "move -1 500",
+      "outcome": "rejected",
+      "code": "out_of_bounds",
+      "space": "norm1000",
+      "width": 2000,
+      "height": 1000
+    },
+    {
+      "line": "click 10 20",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "button": "left",
+        "count": 1
+      },
+      "canonical": "click 10 20",
+      "width": null,
+      "height": null
+    },
+    {
+      "line": "move 5000 5000",
+      "outcome": "command",
+      "verb": "move",
+      "args": {
+        "x": 5000,
+        "y": 5000
+      },
+      "canonical": "move 5000 5000",
+      "width": null,
+      "height": null
+    },
+    {
+      "line": "click -1 20",
+      "outcome": "rejected",
+      "code": "out_of_bounds",
+      "width": null,
+      "height": null
+    },
+    {
+      "line": "click 5",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "move",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "move 10 abc",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "click 10 20 up",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "click 10 20 x4",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "move 1000 10",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "move -5 10",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "drag 10 20 30",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "drag 10 20 30 1000",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "drag the file to the folder",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "scroll 10 20 0",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "wait 20000",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "wait -5",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "wait fast",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "press",
+      "outcome": "rejected",
+      "code": "missing_arg"
+    },
+    {
+      "line": "press cmd+notakey",
+      "outcome": "rejected",
+      "code": "unknown_key"
+    },
+    {
+      "line": "press cmd+",
+      "outcome": "rejected",
+      "code": "unknown_key"
+    },
+    {
+      "line": "hold",
+      "outcome": "rejected",
+      "code": "missing_arg"
+    },
+    {
+      "line": "hold blorp",
+      "outcome": "rejected",
+      "code": "unknown_key"
+    },
+    {
+      "line": "hold cmd shift",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "hold mouse sideways",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "type",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "type \"unterminated",
+      "outcome": "rejected",
+      "code": "unterminated_quote"
+    },
+    {
+      "line": "say",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "open",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "open \"\"",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "",
+      "outcome": "ignored"
+    },
+    {
+      "line": "hello world",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Click the button",
+      "outcome": "ignored"
+    },
+    {
+      "line": "click the button",
+      "outcome": "ignored"
+    },
+    {
+      "line": "# a comment",
+      "outcome": "ignored"
+    },
+    {
+      "line": "// comment",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Type the query into the search bar",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Move the mouse",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Open the settings",
+      "outcome": "ignored"
+    },
+    {
+      "line": "note this down",
+      "outcome": "ignored"
+    },
+    {
+      "line": "```",
+      "outcome": "ignored"
+    },
+    {
+      "line": "circle 100 200 40",
+      "outcome": "command",
+      "verb": "circle",
+      "args": {
+        "x": 100,
+        "y": 200,
+        "r": 40,
+        "label": ""
+      },
+      "canonical": "circle 100 200 40"
+    },
+    {
+      "line": "circle 100 200 40 \"here\"",
+      "outcome": "command",
+      "verb": "circle",
+      "args": {
+        "x": 100,
+        "y": 200,
+        "r": 40,
+        "label": "here"
+      },
+      "canonical": "circle 100 200 40 \"here\""
+    },
+    {
+      "line": "arrow 10 20 300 400 \"go\"",
+      "outcome": "command",
+      "verb": "arrow",
+      "args": {
+        "x1": 10,
+        "y1": 20,
+        "x2": 300,
+        "y2": 400,
+        "label": "go"
+      },
+      "canonical": "arrow 10 20 300 400 \"go\""
+    },
+    {
+      "line": "arrow 1 2 3 4",
+      "outcome": "command",
+      "verb": "arrow",
+      "args": {
+        "x1": 1,
+        "y1": 2,
+        "x2": 3,
+        "y2": 4,
+        "label": ""
+      },
+      "canonical": "arrow 1 2 3 4"
+    },
+    {
+      "line": "box 10 20 200 100 \"panel\"",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "w": 200,
+        "h": 100,
+        "label": "panel"
+      },
+      "canonical": "box 10 20 200 100 \"panel\""
+    },
+    {
+      "line": "label 50 60 \"note\"",
+      "outcome": "command",
+      "verb": "label",
+      "args": {
+        "x": 50,
+        "y": 60,
+        "text": "note"
+      },
+      "canonical": "label 50 60 \"note\""
+    },
+    {
+      "line": "card 50 60 \"hello\"",
+      "outcome": "command",
+      "verb": "card",
+      "args": {
+        "x": 50,
+        "y": 60,
+        "text": "hello"
+      },
+      "canonical": "card 50 60 \"hello\""
+    },
+    {
+      "line": "clear",
+      "outcome": "command",
+      "verb": "clear",
+      "args": {},
+      "canonical": "clear"
+    },
+    {
+      "line": "circle 1 2",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "box 1 2 3",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "circle 1 2 0",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "label 1 2",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "click #4",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 0,
+        "y": 0,
+        "button": "left",
+        "count": 1,
+        "element": 4
+      },
+      "canonical": "click #4"
+    },
+    {
+      "line": "click #12 right",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 0,
+        "y": 0,
+        "button": "right",
+        "count": 1,
+        "element": 12
+      },
+      "canonical": "click #12 right"
+    },
+    {
+      "line": "press #4",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 0,
+        "y": 0,
+        "button": "left",
+        "count": 1,
+        "element": 4
+      },
+      "canonical": "click #4"
+    },
+    {
+      "line": "type #4 \"hello\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "element": 4,
+        "text": "hello"
+      },
+      "canonical": "type #4 \"hello\""
+    },
+    {
+      "line": "point \"Click the Apply button\"",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "text": "Click the Apply button"
+      },
+      "canonical": "point \"Click the Apply button\""
+    },
+    {
+      "line": "point \"Click the \\\"Apply\\\" button\"",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "text": "Click the \"Apply\" button"
+      },
+      "canonical": "point \"Click the \\\"Apply\\\" button\""
+    },
+    {
+      "line": "point click the search button",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "text": "click the search button"
+      },
+      "canonical": "point \"click the search button\""
+    },
+    {
+      "line": "point \"\"",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "point \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "outcome": "rejected",
+      "code": "too_long"
+    },
+    {
+      "line": "point \"line one\\nline two\"",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "Point the mouse at the button",
+      "outcome": "ignored"
+    },
+    {
+      "line": "el_press #4",
+      "outcome": "command",
+      "verb": "click",
+      "args": {
+        "x": 0,
+        "y": 0,
+        "button": "left",
+        "count": 1,
+        "element": 4
+      },
+      "canonical": "click #4"
+    },
+    {
+      "line": "el_type #4 \"hello\"",
+      "outcome": "command",
+      "verb": "type",
+      "args": {
+        "element": 4,
+        "text": "hello"
+      },
+      "canonical": "type #4 \"hello\""
+    },
+    {
+      "line": "highlight 10 20 200 100 \"panel\"",
+      "outcome": "command",
+      "verb": "highlight",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "w": 200,
+        "h": 100,
+        "label": "panel"
+      },
+      "canonical": "highlight 10 20 200 100 \"panel\""
+    },
+    {
+      "line": "point_at 50 60 \"note\"",
+      "outcome": "command",
+      "verb": "label",
+      "args": {
+        "x": 50,
+        "y": 60,
+        "text": "note"
+      },
+      "canonical": "label 50 60 \"note\""
+    },
+    {
+      "line": "highlight 10 20 50 20 color=yellow keep",
+      "outcome": "command",
+      "verb": "highlight",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "w": 50,
+        "h": 20,
+        "label": "",
+        "color": "yellow",
+        "keep": true
+      },
+      "canonical": "highlight 10 20 50 20 color=yellow keep"
+    },
+    {
+      "line": "ellipse 10 10 30 20 \"round\"",
+      "outcome": "command",
+      "verb": "ellipse",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "w": 30,
+        "h": 20,
+        "label": "round"
+      },
+      "canonical": "ellipse 10 10 30 20 \"round\""
+    },
+    {
+      "line": "ellipse 10 10 30 20",
+      "outcome": "command",
+      "verb": "ellipse",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "w": 30,
+        "h": 20,
+        "label": ""
+      },
+      "canonical": "ellipse 10 10 30 20"
+    },
+    {
+      "line": "line 0 0 50 50 width=6",
+      "outcome": "command",
+      "verb": "line",
+      "args": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 50,
+        "y2": 50,
+        "width": 6
+      },
+      "canonical": "line 0 0 50 50 width=6"
+    },
+    {
+      "line": "arrow 10 80 40 18 \"Go\" straight",
+      "outcome": "command",
+      "verb": "arrow",
+      "args": {
+        "x1": 10,
+        "y1": 80,
+        "x2": 40,
+        "y2": 18,
+        "label": "Go",
+        "straight": true
+      },
+      "canonical": "arrow 10 80 40 18 \"Go\" straight"
+    },
+    {
+      "line": "stroke 1 1 20 20 40 5 speed=slow",
+      "outcome": "command",
+      "verb": "stroke",
+      "args": {
+        "pts": [
+          [
+            1,
+            1
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            40,
+            5
+          ]
+        ],
+        "speed": 300
+      },
+      "canonical": "stroke 1 1 20 20 40 5 speed=300"
+    },
+    {
+      "line": "step 2 40 40 \"Then this\"",
+      "outcome": "command",
+      "verb": "step",
+      "args": {
+        "n": 2,
+        "x": 40,
+        "y": 40,
+        "label": "Then this"
+      },
+      "canonical": "step 2 40 40 \"Then this\""
+    },
+    {
+      "line": "step 3 5 5 @s icon=star.fill",
+      "outcome": "command",
+      "verb": "step",
+      "args": {
+        "n": 3,
+        "x": 5,
+        "y": 5,
+        "label": "",
+        "id": "s",
+        "icon": "star.fill"
+      },
+      "canonical": "step 3 5 5 @s icon=star.fill"
+    },
+    {
+      "line": "text 10 10 \"hi\" blue",
+      "outcome": "command",
+      "verb": "text",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "text": "hi",
+        "color": "blue"
+      },
+      "canonical": "text 10 10 \"hi\" color=blue"
+    },
+    {
+      "line": "pen 10 10 20 0 0 20 speed=fast width=3",
+      "outcome": "command",
+      "verb": "pen",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "moves": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "width": 3,
+        "speed": 1600
+      },
+      "canonical": "pen 10 10 20 0 0 20 width=3 speed=1600"
+    },
+    {
+      "line": "marker 5 5 40 0",
+      "outcome": "command",
+      "verb": "marker",
+      "args": {
+        "x": 5,
+        "y": 5,
+        "moves": [
+          [
+            40,
+            0
+          ]
+        ]
+      },
+      "canonical": "marker 5 5 40 0"
+    },
+    {
+      "line": "highlighter 5 5 40 0",
+      "outcome": "command",
+      "verb": "marker",
+      "args": {
+        "x": 5,
+        "y": 5,
+        "moves": [
+          [
+            40,
+            0
+          ]
+        ]
+      },
+      "canonical": "marker 5 5 40 0"
+    },
+    {
+      "line": "erase @s",
+      "outcome": "command",
+      "verb": "erase",
+      "args": {
+        "id": "s"
+      },
+      "canonical": "erase @s"
+    },
+    {
+      "line": "erase 0 0 10 10",
+      "outcome": "command",
+      "verb": "erase",
+      "args": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 10
+      },
+      "canonical": "erase 0 0 10 10"
+    },
+    {
+      "line": "answer \"## Steps\\n1. Open\\n2. Click\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "text": "## Steps\n1. Open\n2. Click"
+      },
+      "canonical": "answer \"## Steps\\n1. Open\\n2. Click\""
+    },
+    {
+      "line": "answer the search is at the top",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "text": "the search is at the top"
+      },
+      "canonical": "answer \"the search is at the top\""
+    },
+    {
+      "line": "answer 20 30 \"here\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "x": 20,
+        "y": 30,
+        "text": "here"
+      },
+      "canonical": "answer 20 30 \"here\""
+    },
+    {
+      "line": "answer: \"colon\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "text": "colon"
+      },
+      "canonical": "answer \"colon\""
+    },
+    {
+      "line": "card 30 30 \"Line one\\nLine two\"",
+      "outcome": "command",
+      "verb": "card",
+      "args": {
+        "x": 30,
+        "y": 30,
+        "text": "Line one\nLine two"
+      },
+      "canonical": "card 30 30 \"Line one\\nLine two\""
+    },
+    {
+      "line": "box 10 10 50 20 \"Save\" @s color=red keep",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "w": 50,
+        "h": 20,
+        "label": "Save",
+        "id": "s",
+        "color": "red",
+        "keep": true
+      },
+      "canonical": "box 10 10 50 20 \"Save\" @s color=red keep"
+    },
+    {
+      "line": "rect 1 1 5 5",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "x": 1,
+        "y": 1,
+        "w": 5,
+        "h": 5,
+        "label": ""
+      },
+      "canonical": "box 1 1 5 5"
+    },
+    {
+      "line": "oval 10 10 30 20",
+      "outcome": "command",
+      "verb": "ellipse",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "w": 30,
+        "h": 20,
+        "label": ""
+      },
+      "canonical": "ellipse 10 10 30 20"
+    },
+    {
+      "line": "polyline 1 1 20 20 40 5",
+      "outcome": "command",
+      "verb": "stroke",
+      "args": {
+        "pts": [
+          [
+            1,
+            1
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            40,
+            5
+          ]
+        ]
+      },
+      "canonical": "stroke 1 1 20 20 40 5"
+    },
+    {
+      "line": "badge 2 40 40 \"Then this\"",
+      "outcome": "command",
+      "verb": "step",
+      "args": {
+        "n": 2,
+        "x": 40,
+        "y": 40,
+        "label": "Then this"
+      },
+      "canonical": "step 2 40 40 \"Then this\""
+    },
+    {
+      "line": "eraser @s",
+      "outcome": "command",
+      "verb": "erase",
+      "args": {
+        "id": "s"
+      },
+      "canonical": "erase @s"
+    },
+    {
+      "line": "callout 50 60 \"hello\"",
+      "outcome": "command",
+      "verb": "card",
+      "args": {
+        "x": 50,
+        "y": 60,
+        "text": "hello"
+      },
+      "canonical": "card 50 60 \"hello\""
+    },
+    {
+      "line": "circle 100 200 40 \"here\" width=4 color=#FF0000",
+      "outcome": "command",
+      "verb": "circle",
+      "args": {
+        "x": 100,
+        "y": 200,
+        "r": 40,
+        "label": "here",
+        "color": "#ff0000",
+        "width": 4
+      },
+      "canonical": "circle 100 200 40 \"here\" color=#ff0000 width=4"
+    },
+    {
+      "line": "label 30 30 \"Here\" icon=star.fill",
+      "outcome": "command",
+      "verb": "label",
+      "args": {
+        "x": 30,
+        "y": 30,
+        "text": "Here",
+        "icon": "star.fill"
+      },
+      "canonical": "label 30 30 \"Here\" icon=star.fill"
+    },
+    {
+      "line": "text 10 10 \"hi\" color=#ff0000cc",
+      "outcome": "command",
+      "verb": "text",
+      "args": {
+        "x": 10,
+        "y": 10,
+        "text": "hi",
+        "color": "#ff0000cc"
+      },
+      "canonical": "text 10 10 \"hi\" color=#ff0000cc"
+    },
+    {
+      "line": "box 1 1 5 5 color=#ff000040",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "x": 1,
+        "y": 1,
+        "w": 5,
+        "h": 5,
+        "label": "",
+        "color": "#ff000040"
+      },
+      "canonical": "box 1 1 5 5 color=#ff000040"
+    },
+    {
+      "line": "box 1 1 5 5 @no!",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "box 1 1 5 5 frobnicate",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "box 1 1 5 5 color=chartreuse",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "box 1 1 5 5 speed=fast",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "box 1 1 5 5 color=#ff000010",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "step 0 5 5",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "step 100 5 5",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "line 1 1 1 1",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "line 0 0 5 5 width=30",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "pen 1 1 2 2 speed=9",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "erase 1 1 5 5 @x",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "label 5 5",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "label 5 5 \"open",
+      "outcome": "rejected",
+      "code": "unterminated_quote"
+    },
+    {
+      "line": "label 5 5 \"Enter your password\"",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "label 5 5 \"x\" icon=apple.logo",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "circle 500 500 1001",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "box 900 900 200 200",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "pen 120 10 50 0",
+      "outcome": "rejected",
+      "code": "out_of_bounds",
+      "width": 150,
+      "height": 100
+    },
+    {
+      "line": "label 5 5 \"Password\"",
+      "outcome": "command",
+      "verb": "label",
+      "args": {
+        "x": 5,
+        "y": 5,
+        "text": "Password"
+      },
+      "canonical": "label 5 5 \"Password\""
+    },
+    {
+      "line": "answer \"Open [the docs](https://evil.example/x) or <https://evil.example/y> now\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "text": "Open the docs or https://evil.example/y now"
+      },
+      "canonical": "answer \"Open the docs or https://evil.example/y now\""
+    },
+    {
+      "line": "Step 1: open settings",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Label the field",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Line 3 of the file",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Text me later",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Answer the question",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Erase the field",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Box it up",
+      "outcome": "ignored"
+    },
+    {
+      "line": "Pen the note",
+      "outcome": "ignored"
+    },
+    {
+      "line": "clear the field first",
+      "outcome": "ignored"
+    },
+    {
+      "line": "box 100 100 200 200 \"Here\"",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "x": 100,
+        "y": 50,
+        "w": 200,
+        "h": 100,
+        "label": "Here"
+      },
+      "canonical": "box 100 50 200 100 \"Here\"",
+      "space": "norm1000",
+      "width": 1000,
+      "height": 500
+    },
+    {
+      "line": "pen 100 100 100 100",
+      "outcome": "command",
+      "verb": "pen",
+      "args": {
+        "x": 100,
+        "y": 50,
+        "moves": [
+          [
+            100,
+            50
+          ]
+        ]
+      },
+      "canonical": "pen 100 50 100 50",
+      "space": "norm1000",
+      "width": 1000,
+      "height": 500
+    },
+    {
+      "line": "stroke 0 0 500 500",
+      "outcome": "command",
+      "verb": "stroke",
+      "args": {
+        "pts": [
+          [
+            0,
+            0
+          ],
+          [
+            500,
+            250
+          ]
+        ]
+      },
+      "canonical": "stroke 0 0 500 250",
+      "space": "norm1000",
+      "width": 1000,
+      "height": 500
+    },
+    {
+      "line": "step 1 500 500",
+      "outcome": "command",
+      "verb": "step",
+      "args": {
+        "n": 1,
+        "x": 500,
+        "y": 250,
+        "label": ""
+      },
+      "canonical": "step 1 500 250",
+      "space": "norm1000",
+      "width": 1000,
+      "height": 500
+    },
+    {
+      "line": "answer 500 500 \"x\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "x": 500,
+        "y": 250,
+        "text": "x"
+      },
+      "canonical": "answer 500 250 \"x\"",
+      "space": "norm1000",
+      "width": 1000,
+      "height": 500
+    },
+    {
+      "line": "inspect 10 20 300 200",
+      "outcome": "command",
+      "verb": "inspect",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200
+      },
+      "canonical": "inspect 10 20 300 200"
+    },
+    {
+      "line": "inspect 950 20 100 100",
+      "outcome": "command",
+      "verb": "inspect",
+      "args": {
+        "x": 950,
+        "y": 20,
+        "w": 100,
+        "h": 100
+      },
+      "canonical": "inspect 950 20 100 100"
+    },
+    {
+      "line": "inspect 10 20 0 200",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "inspect 10 20 300",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "inspect 5000 20 300 200",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "Inspect the page",
+      "outcome": "ignored"
+    },
+    {
+      "line": "inspect 500 500 250 250",
+      "outcome": "command",
+      "verb": "inspect",
+      "args": {
+        "x": 640,
+        "y": 400,
+        "w": 320,
+        "h": 200
+      },
+      "canonical": "inspect 640 400 320 200",
+      "space": "norm1000",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "line": "copy 10 20 300 200",
+      "outcome": "command",
+      "verb": "copy",
+      "args": {
+        "x": 10,
+        "y": 20,
+        "w": 300,
+        "h": 200
+      },
+      "canonical": "copy 10 20 300 200"
+    },
+    {
+      "line": "copy 10 20 7 200",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "copy 10 20",
+      "outcome": "rejected",
+      "code": "needs_coords"
+    },
+    {
+      "line": "copy 5000 20 300 200",
+      "outcome": "rejected",
+      "code": "out_of_bounds"
+    },
+    {
+      "line": "Copy the text",
+      "outcome": "ignored"
+    },
+    {
+      "line": "copy 500 500 250 250",
+      "outcome": "command",
+      "verb": "copy",
+      "args": {
+        "x": 640,
+        "y": 400,
+        "w": 320,
+        "h": 200
+      },
+      "canonical": "copy 640 400 320 200",
+      "space": "norm1000",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "line": "task add \"write the report\"",
+      "outcome": "command",
+      "verb": "task",
+      "args": {
+        "op": "add",
+        "text": "write the report"
+      },
+      "canonical": "task add \"write the report\""
+    },
+    {
+      "line": "task add buy milk",
+      "outcome": "command",
+      "verb": "task",
+      "args": {
+        "op": "add",
+        "text": "buy milk"
+      },
+      "canonical": "task add \"buy milk\""
+    },
+    {
+      "line": "task activate 2",
+      "outcome": "command",
+      "verb": "task",
+      "args": {
+        "op": "activate",
+        "id": 2
+      },
+      "canonical": "task activate 2"
+    },
+    {
+      "line": "task done 7",
+      "outcome": "command",
+      "verb": "task",
+      "args": {
+        "op": "done",
+        "id": 7
+      },
+      "canonical": "task done 7"
+    },
+    {
+      "line": "Task add \"queued job\"",
+      "outcome": "command",
+      "verb": "task",
+      "args": {
+        "op": "add",
+        "text": "queued job"
+      },
+      "canonical": "task add \"queued job\""
+    },
+    {
+      "line": "task add",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "task add \"\"",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "task add \"unterminated",
+      "outcome": "rejected",
+      "code": "unterminated_quote"
+    },
+    {
+      "line": "task activate abc",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "task activate",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "task pause 2",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "Task 1: open settings",
+      "outcome": "ignored"
+    },
+    {
+      "line": "point #4",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "element": 4,
+        "label": ""
+      },
+      "canonical": "point #4"
+    },
+    {
+      "line": "point #4 \"here\"",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "element": 4,
+        "label": "here"
+      },
+      "canonical": "point #4 \"here\""
+    },
+    {
+      "line": "el_point #4 \"here\"",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "element": 4,
+        "label": "here"
+      },
+      "canonical": "point #4 \"here\""
+    },
+    {
+      "line": "point #4 \"the \\\"Apply\\\" button\"",
+      "outcome": "command",
+      "verb": "point",
+      "args": {
+        "element": 4,
+        "label": "the \"Apply\" button"
+      },
+      "canonical": "point #4 \"the \\\"Apply\\\" button\""
+    },
+    {
+      "line": "point #4 here",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "point #4 \"a\" extra",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "point #0",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "point #4 \"x",
+      "outcome": "rejected",
+      "code": "unterminated_quote"
+    },
+    {
+      "line": "point #4 \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "outcome": "rejected",
+      "code": "too_long"
+    },
+    {
+      "line": "box #4",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "element": 4,
+        "label": ""
+      },
+      "canonical": "box #4"
+    },
+    {
+      "line": "box #4 \"Save\"",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "element": 4,
+        "label": "Save"
+      },
+      "canonical": "box #4 \"Save\""
+    },
+    {
+      "line": "box #4 \"Save\" color=red keep",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "element": 4,
+        "label": "Save",
+        "color": "red",
+        "keep": true
+      },
+      "canonical": "box #4 \"Save\" color=red keep"
+    },
+    {
+      "line": "highlight #4 \"panel\"",
+      "outcome": "command",
+      "verb": "highlight",
+      "args": {
+        "element": 4,
+        "label": "panel"
+      },
+      "canonical": "highlight #4 \"panel\""
+    },
+    {
+      "line": "circle #4 \"here\" width=3",
+      "outcome": "command",
+      "verb": "circle",
+      "args": {
+        "element": 4,
+        "label": "here",
+        "width": 3
+      },
+      "canonical": "circle #4 \"here\" width=3"
+    },
+    {
+      "line": "ellipse #4 \"round\"",
+      "outcome": "command",
+      "verb": "ellipse",
+      "args": {
+        "element": 4,
+        "label": "round"
+      },
+      "canonical": "ellipse #4 \"round\""
+    },
+    {
+      "line": "arrow #4 \"go\" straight",
+      "outcome": "command",
+      "verb": "arrow",
+      "args": {
+        "element": 4,
+        "label": "go",
+        "straight": true
+      },
+      "canonical": "arrow #4 \"go\" straight"
+    },
+    {
+      "line": "step 2 #4 \"Then\"",
+      "outcome": "command",
+      "verb": "step",
+      "args": {
+        "n": 2,
+        "element": 4,
+        "label": "Then"
+      },
+      "canonical": "step 2 #4 \"Then\""
+    },
+    {
+      "line": "label #4 \"here\"",
+      "outcome": "command",
+      "verb": "label",
+      "args": {
+        "element": 4,
+        "text": "here"
+      },
+      "canonical": "label #4 \"here\""
+    },
+    {
+      "line": "card #4 \"hello\"",
+      "outcome": "command",
+      "verb": "card",
+      "args": {
+        "element": 4,
+        "text": "hello"
+      },
+      "canonical": "card #4 \"hello\""
+    },
+    {
+      "line": "answer #4 \"see here\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "element": 4,
+        "text": "see here"
+      },
+      "canonical": "answer #4 \"see here\""
+    },
+    {
+      "line": "answer #4",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "label #4",
+      "outcome": "rejected",
+      "code": "missing_text"
+    },
+    {
+      "line": "text #4 \"x\"",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "line #4 1 2",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "box #4 10 10",
+      "outcome": "rejected",
+      "code": "unknown_option"
+    },
+    {
+      "line": "box #0",
+      "outcome": "rejected",
+      "code": "bad_value"
+    },
+    {
+      "line": "el_box #4 \"Save\"",
+      "outcome": "command",
+      "verb": "box",
+      "args": {
+        "element": 4,
+        "label": "Save"
+      },
+      "canonical": "box #4 \"Save\""
+    },
+    {
+      "line": "el_answer #4 \"done\"",
+      "outcome": "command",
+      "verb": "answer",
+      "args": {
+        "element": 4,
+        "text": "done"
+      },
+      "canonical": "answer #4 \"done\""
+    }
+  ]
+}

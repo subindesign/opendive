@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/opendive-core", "crates/opendive-protocol", "crates/opendive-py", "clients/core", "clients/linux", "clients/windows"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.89"
+publish = false
+
+[workspace.dependencies]
+pyo3 = { version = "=0.30.1", features = ["abi3-py311"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

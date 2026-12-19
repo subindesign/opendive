@@ -1,0 +1,31 @@
+[package]
+name = "opendive-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "opendive-linux"
+path = "src/main.rs"
+
+[dependencies]
+opendive-protocol = { path = "../../crates/opendive-protocol" }
+opendive-client-core = { path = "../core" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tungstenite = { version = "=0.30.0", features = ["native-tls"] }
+native-tls = "=0.2.18"
+x11rb = { version = "=0.14.0", features = ["xtest"] }
+nexaccess-atspi = { version = "=0.3.0", features = ["zbus"] }
+zbus = "=6.7.0"
+cpal = { version = "=0.18.2", default-features = false }
+jpeg-encoder = "=0.7.1"
+# Signal streams (the portal's Request.Response) — the zbus StreamExt.
+ordered-stream = "=0.2.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Wayland capture: the ScreenCast stream's frames (libpipewire-0.3 + clang at
+# build time; Linux only, so the macOS test run does not need either).
+pipewire = "=0.10.1"

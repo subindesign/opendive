@@ -1,0 +1,20 @@
+dry-run · provider fake:script · task: search for X
+
+turn 1
+  click 40 60
+    → mouse.move 40 60
+    → mouse.down left
+    → mouse.up left
+  say "Clicking the search field"
+    → say "Clicking the search field"
+  type "hello world"
+    → type "hello world"
+  press return
+    → key.down return
+    → key.up return
+
+turn 2
+  done "Typed hello world and pressed return"
+    → done "Typed hello world and pressed return"
+
+stop: done · turns: 2 · commands: 5 · rejected: 0

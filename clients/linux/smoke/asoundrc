@@ -1,0 +1,20 @@
+# ALSA config for the smoke container: the default capture PCM replays a raw
+# S16_LE 16 kHz mono tone (written by voice_fixture.py) through the `file`
+# plugin over `null`, so cpal's capture path records real non-silent samples
+# without any sound hardware.
+pcm.!default {
+    type plug
+    slave {
+        pcm "opendive-capture"
+        format S16_LE
+        rate 16000
+        channels 1
+    }
+}
+pcm.opendive-capture {
+    type file
+    slave.pcm "null"
+    file "/tmp/opendive-voice-out.raw"
+    infile "/tmp/opendive-voice.raw"
+    format "raw"
+}

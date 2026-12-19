@@ -1,0 +1,4 @@
+{"v": 1, "type": "ax.query", "data": {"query_id": "ax_1", "app": "FixtureApp"}}
+{"v": 1, "type": "ax.query", "data": {"query_id": "ax_2", "app": null}}
+{"v": 1, "type": "ax.elements", "data": {"table": "t1", "frame_seq": 17, "frame": [1280, 800], "elements": [{"n": 1, "role": "AXButton", "title": "Search", "enabled": true, "layer": "menu", "x": 700, "y": 130, "w": 68, "h": 28}], "truncated": false, "unchanged": true}}
+{"v": 1, "type": "ax.result", "data": {"query_id": "ax_1", "app": "FixtureApp", "elements": [{"n": 2, "role": "AXTextField", "placeholder": "Search", "enabled": false, "x": 10, "y": 20, "w": 200, "h": 24}], "windows": [[0, 0, 1280, 800]], "frame": [1280, 800]}}

@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Compiled extension copied into the package by `maturin develop`
+python/opendive/*.so
+
+# Rust
+/target/
+
+# macOS
+.DS_Store
+
+# Swift app
+app/.build/
+app/build/
+
+# Release artefacts (scripts/build_dmg.sh)
+dist/

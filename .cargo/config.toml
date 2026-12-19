@@ -1,0 +1,4 @@
+# `cargo test` / `cargo clippy` link the PyO3 crate against the project venv's
+# Python (the system python3 is older than the abi3-py311 minimum).
+[env]
+PYO3_PYTHON = { value = ".venv/bin/python", relative = true }

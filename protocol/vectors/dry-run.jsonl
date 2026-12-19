@@ -1,0 +1,39 @@
+{"v": 1, "type": "session.create", "data": {"app": "OpenDive", "version": "0.2.0", "mode": "dry-run"}}
+{"v": 1, "type": "session.created", "data": {"session": "0123456789ab", "protocol": 1, "mode": "dry-run"}}
+{"v": 1, "type": "media.frame.meta", "data": {"width": 1280, "height": 800, "ts": 1700000000.0}}
+{"v": 1, "type": "ping", "data": {}}
+{"v": 1, "type": "pong", "data": {}}
+{"v": 1, "type": "memory.set", "data": {"text": "prefers short emails"}}
+{"v": 1, "type": "routines.set", "data": {"routines": [{"name": "Check Mail", "plan": {"request": "check my inbox", "target": "Mail", "steps": [{"action": "press", "role": "AXButton", "label": "Inbox"}, {"action": "plan"}]}}, {"name": "Search Mail", "plan": {"request": "search for invoice", "target": "Mail", "steps": [{"action": "type", "role": "AXSearchField", "label": "Search", "word": 3}]}}]}}
+{"v": 1, "type": "client.state", "data": {"mode": "dry-run"}}
+{"v": 1, "type": "input.text.append", "data": {"text": "scroll down"}}
+{"v": 1, "type": "run.started", "data": {"task": "scroll down", "provider": "fake:script", "live": false}}
+{"v": 1, "type": "turn", "data": {"turn": 1}}
+{"v": 1, "type": "frame", "data": {"turn": 1, "width": 1280, "height": 800, "source": "client"}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 1, "verb": "scroll", "line": "scroll 640 400 0 9", "events": ["mouse.move 640 400", "scroll 0 9"]}}
+{"v": 1, "type": "run.finished", "data": {"stop": "done", "turns": 1, "commands": 1, "rejected": 0}}
+{"v": 1, "type": "input.text.append", "data": {"text": "write an email"}}
+{"v": 1, "type": "run.started", "data": {"task": "write an email", "provider": "fake:script", "live": false}}
+{"v": 1, "type": "turn", "data": {"turn": 1}}
+{"v": 1, "type": "frame", "data": {"turn": 1, "width": 1280, "height": 800, "source": "client"}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 1, "verb": "click", "line": "click 40 60", "events": ["mouse.move 40 60", "mouse.down left", "mouse.up left"]}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 1, "verb": "say", "line": "say \"Clicking the search field\"", "events": ["say \"Clicking the search field\""]}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 1, "verb": "type", "line": "type \"hello world\"", "events": ["type \"hello world\""]}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 1, "verb": "press", "line": "press return", "events": ["key.down return", "key.up return"]}}
+{"v": 1, "type": "turn", "data": {"turn": 2}}
+{"v": 1, "type": "frame", "data": {"turn": 2, "width": 1280, "height": 800, "source": "client"}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 2, "verb": "done", "line": "done \"Typed hello world and pressed return\"", "events": ["done \"Typed hello world and pressed return\""]}}
+{"v": 1, "type": "run.finished", "data": {"stop": "done", "turns": 2, "commands": 5, "rejected": 0}}
+{"v": 1, "type": "session.create", "data": {"provider": "fake:bad"}}
+{"v": 1, "type": "session.created", "data": {"session": "0123456789ab", "protocol": 1, "mode": "dry-run"}}
+{"v": 1, "type": "input.text.append", "data": {"text": "do the thing"}}
+{"v": 1, "type": "run.started", "data": {"task": "do the thing", "provider": "fake:bad", "live": false}}
+{"v": 1, "type": "turn", "data": {"turn": 1}}
+{"v": 1, "type": "frame", "data": {"turn": 1, "width": 1280, "height": 800, "source": "client"}}
+{"v": 1, "type": "rejected", "data": {"turn": 1, "line": "click 5", "code": "needs_coords", "message": "click needs X Y"}}
+{"v": 1, "type": "turn", "data": {"turn": 2}}
+{"v": 1, "type": "frame", "data": {"turn": 2, "width": 1280, "height": 800, "source": "client"}}
+{"v": 1, "type": "computer.commands", "data": {"turn": 2, "verb": "done", "line": "done \"Recovered after the rejected lines\"", "events": ["done \"Recovered after the rejected lines\""]}}
+{"v": 1, "type": "run.finished", "data": {"stop": "done", "turns": 2, "commands": 1, "rejected": 1}}
+{"v": 1, "type": "confirm.reply", "data": {"id": 7, "answer": false}}
+{"v": 1, "type": "error", "data": {"code": "unknown_confirm", "message": "no such confirm"}}

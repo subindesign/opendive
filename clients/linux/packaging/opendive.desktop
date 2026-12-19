@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=OpenDive
+GenericName=Voice + screen agent
+Comment=Talk, it looks at the screen and does it — dry-run by default
+Exec=opendive-linux
+Icon=opendive
+Categories=Utility;Accessibility;
+Terminal=true
+StartupNotify=false

@@ -1,0 +1,13 @@
+[package]
+name = "opendive-client-core"
+description = "Shared core of the OpenDive Linux and Windows clients: the consent gate before the first frame, the recipient disclosure, and the session.create wire helper"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+opendive-protocol = { path = "../../crates/opendive-protocol" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"

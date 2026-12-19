@@ -1,0 +1,2 @@
+{"v": 1, "type": "history.list", "data": {"limit": 2}}
+{"v": 1, "type": "history", "data": {"runs": [{"id": "run-20261218-120000", "ts": 1797555600.0, "task": "scroll down", "turns": 1, "commands": 1, "rejected": 0, "stop": "done"}, {"id": "run-20261218-115800", "ts": 1797555480.0, "task": "write an email", "turns": 2, "commands": 5, "rejected": 1, "stop": "done"}]}}
