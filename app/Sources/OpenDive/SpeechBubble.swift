@@ -64,38 +64,44 @@ struct SpeechBubbleView: View {
     private let caretColor = Color(red: 1.0, green: 0.6, blue: 0.2)
 
     var body: some View {
-        Text(state.text)
+        let isTranscript = state.style == .transcript
+        let textColor = isTranscript ? Color.white.opacity(0.85) : Color.white.opacity(0.96)
+        let fillOpacity = increase ? 0.96 : 0.88
+        let strokeOpacity = increase ? 0.55 : 0.16
+        let strokeWidth: CGFloat = increase ? 1.2 : 0.8
+        let leadingPadding: CGFloat = 12 + (state.tailOnLeft ? 8 : 0)
+        let trailingPadding: CGFloat = 12 + (state.tailOnLeft ? 0 : 8)
+        let textAlignment: Alignment = state.tailOnLeft ? .leading : .trailing
+        let spokenLabel = isTranscript ? "Heard: \(state.text)" : state.text
+        return Text(state.text)
             .font(.system(size: 13))
-            .foregroundStyle(
-                state.style == .transcript
-                    ? Color.white.opacity(0.85) : Color.white.opacity(0.96)
-            )
+            .foregroundStyle(textColor)
             .multilineTextAlignment(.leading)
             .lineLimit(4)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: Self.textWidth, alignment: .leading)
             .overlay(alignment: .bottomTrailing) {
-                if state.style == .transcript {
+                if isTranscript {
                     caret.offset(x: 5, y: 1)
                 }
             }
             .padding(.vertical, 9)
-            .padding(.leading, 12 + (state.tailOnLeft ? 8 : 0))
-            .padding(.trailing, 12 + (state.tailOnLeft ? 0 : 8))
-            .frame(width: Self.width, alignment: state.tailOnLeft ? .leading : .trailing)
+            .padding(.leading, leadingPadding)
+            .padding(.trailing, trailingPadding)
+            .frame(width: Self.width, alignment: textAlignment)
             .background(
                 SpeechBubbleShape(tailOnLeft: state.tailOnLeft)
-                    .fill(Color.black.opacity(increase ? 0.96 : 0.88))
+                    .fill(Color.black.opacity(fillOpacity))
             )
             .overlay(
                 SpeechBubbleShape(tailOnLeft: state.tailOnLeft)
                     .stroke(
-                        Color.white.opacity(increase ? 0.55 : 0.16),
-                        lineWidth: increase ? 1.2 : 0.8)
+                        Color.white.opacity(strokeOpacity),
+                        lineWidth: strokeWidth)
             )
             .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(state.style == .transcript ? "Heard: \(state.text)" : state.text)
+            .accessibilityLabel(spokenLabel)
     }
 
     @ViewBuilder private var caret: some View {
