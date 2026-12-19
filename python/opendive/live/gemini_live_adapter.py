@@ -59,14 +59,21 @@ def _gemini_schema(schema: Any) -> Any:
 
 def _gemini_declarations() -> list[dict[str, Any]]:
     """The shared live tools in BidiGenerateContent's declaration shape."""
-    return [
-        {
+    declarations: list[dict[str, Any]] = []
+    for spec in LIVE_TOOL_SPECS:
+        decl: dict[str, Any] = {
             "name": spec["name"],
             "description": spec["description"],
-            "parameters": _gemini_schema(spec["parameters"]),
         }
-        for spec in LIVE_TOOL_SPECS
-    ]
+        params = _gemini_schema(spec["parameters"])
+        # Gemini's Schema proto rejects OBJECT with empty `properties: {}`
+        # (e.g. `resume`) by closing the WebSocket (1007) before setupComplete.
+        if isinstance(params, Mapping) and (
+            params.get("type") != "OBJECT" or params.get("properties")
+        ):
+            decl["parameters"] = params
+        declarations.append(decl)
+    return declarations
 
 
 _FUNCTION_DECLARATIONS: list[dict[str, Any]] = _gemini_declarations()
@@ -122,9 +129,20 @@ class GeminiLive:
                     raise ProviderError(self._error_message(msg))
                 if "setupComplete" in msg or "setup_complete" in msg:
                     return
-        except ConnectionClosed:
+        except ConnectionClosed as exc:
             await self._discard()
-            raise ProviderError(f"{self.name}: Gemini Live closed before setup complete") from None
+            rcvd = getattr(exc, "rcvd", None)
+            code = getattr(rcvd, "code", None)
+            reason = getattr(rcvd, "reason", "") or ""
+            if code is not None and reason:
+                detail = f" (code {code}: {_scrub(reason, self._api_key)})"
+            elif code is not None:
+                detail = f" (code {code})"
+            else:
+                detail = ""
+            raise ProviderError(
+                f"{self.name}: Gemini Live closed before setup complete{detail}"
+            ) from None
         except ProviderError:
             await self._discard()
             raise

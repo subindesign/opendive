@@ -141,6 +141,7 @@ async def test_setup_declares_the_five_live_tools_on_the_model_path() -> None:
     assert draw_schema["properties"]["lines"]["type"] == "ARRAY"
     assert draw_schema["properties"]["lines"]["items"]["type"] == "STRING"
     assert by_name["crop"]["parameters"]["required"] == ["x", "y", "w", "h"]
+    assert "parameters" not in by_name["resume"]
 
 
 @pytest.mark.asyncio
@@ -325,6 +326,24 @@ async def test_connection_failure_is_a_scrubbed_provider_error() -> None:
         await model.open()
     assert "refused" in str(info.value)
     assert SECRET not in str(info.value)
+
+
+@pytest.mark.asyncio
+async def test_close_before_setup_surfaces_close_code_and_scrubs_reason() -> None:
+    from websockets.frames import Close
+
+    class ClosingSocket(ScriptedSocket):
+        async def recv(self) -> str | bytes:
+            raise ConnectionClosed(Close(1007, f"invalid schema for {SECRET}"), None)
+
+    sock = ClosingSocket([])
+    model, _ = _model(sock)
+    with pytest.raises(ProviderError) as info:
+        await model.open()
+    text = str(info.value)
+    assert "code 1007" in text
+    assert "invalid schema" in text
+    assert SECRET not in text
 
 
 @pytest.mark.asyncio
