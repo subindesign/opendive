@@ -23,10 +23,11 @@ The version comes from `app/Info.plist` `CFBundleShortVersionString` (fallback
      re-hash), then uploads `OpenDive-*.dmg` and `.sha256`.
    - **windows** — `cargo build -p opendive-windows --release --locked`, then
      `dotnet tool install --global wix --version 5.0.2` and
-     `wix build clients/windows/installer/opendive.wxs -d Version=… -d ExePath=…`,
+     `wix build clients/windows/installer/opendive.wxs -arch x64 -d Version=… -d ExePath=…`,
      uploads the MSI + sha256.
    - **linux** — `cargo build -p opendive-linux --release --locked` on
-     ubuntu-22.04 (older glibc), `scripts/build_appimage.sh` (downloads the
+     ubuntu-24.04 (PipeWire 1.0.5 headers: libspa needs 0.3.65 or newer),
+     `scripts/build_appimage.sh` (downloads the
      official `appimagetool` when `APPIMAGETOOL` is unset, runs it with
      `--appimage-extract-and-run` so no FUSE is needed), uploads the AppImage +
      sha256.
@@ -34,7 +35,7 @@ The version comes from `app/Info.plist` `CFBundleShortVersionString` (fallback
    uploading anything.
 
 Not exercised locally: the Windows MSI (no Windows host / dotnet here), the
-ubuntu-22.04 release build, and the notarisation path (no Developer ID on this
+ubuntu-24.04 release build, and the notarisation path (no Developer ID on this
 Mac — see below). The macOS DMG, `install.sh` checksum path, and the AppImage
 packaging (in Docker with a stub binary) are verified locally.
 

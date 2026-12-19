@@ -113,6 +113,7 @@ jobs:
           VERSION="$(sed -n 's/.*CFBundleShortVersionString<\/key><string>\(.*\)<\/string>.*/\1/p' app/Info.plist | head -1)"
           mkdir -p dist
           wix build clients/windows/installer/opendive.wxs \
+            -arch x64 \
             -d Version="$VERSION" \
             -d ExePath="$PWD/target/release/opendive-windows.exe" \
             -o "dist/OpenDive-$VERSION-x64.msi"
@@ -129,7 +130,10 @@ jobs:
 
   linux:
     name: linux appimage
-    runs-on: ubuntu-22.04
+    # Ubuntu 24.04 ships PipeWire 1.0.5; libspa 0.10.1 needs headers of
+    # PipeWire 0.3.65 or newer (spa_meta_first, spa_meta_region_is_valid,
+    # spa_video_info_raw.flags) and 22.04's 0.3.48 is too old.
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -143,6 +147,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pkg-config libpipewire-0.3-dev libasound2-dev libssl-dev clang
+          pkg-config --modversion libpipewire-0.3
       - name: Build the Linux client
         run: cargo build -p opendive-linux --release --locked
       - name: Build the AppImage
